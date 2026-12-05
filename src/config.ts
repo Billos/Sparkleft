@@ -26,6 +26,12 @@ const env = {
   get serviceUrl() {
     return process.env.SERVICE_URL
   },
+  // Origin allowed to call the notification action endpoints cross-origin,
+  // typically the Gotify web UI. "*" is safe here because those calls are made
+  // without credentials and authenticate with the api_token query parameter.
+  get corsOrigin() {
+    return process.env.CORS_ORIGIN || "*"
+  },
   get importerUrl() {
     return process.env.IMPORTER_URL
   },
