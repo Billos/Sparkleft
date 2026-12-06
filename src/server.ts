@@ -44,7 +44,21 @@ app.get(
   settingBudgetForTransaction,
   TransactionResultMiddleware,
 )
+app.post(
+  "/transaction/:transactionId/budget/:budget_id",
+  TokenMiddleware,
+  AssertTransactionExistsMiddleware,
+  settingBudgetForTransaction,
+  TransactionResultMiddleware,
+)
 app.get(
+  "/transaction/:transactionId/category/:category_id",
+  TokenMiddleware,
+  AssertTransactionExistsMiddleware,
+  settingCategoryForTransaction,
+  TransactionResultMiddleware,
+)
+app.post(
   "/transaction/:transactionId/category/:category_id",
   TokenMiddleware,
   AssertTransactionExistsMiddleware,
