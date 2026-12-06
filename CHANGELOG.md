@@ -1,3 +1,18 @@
+# [3.5.0](https://github.com/Billos/Sparkleft/compare/3.4.0...3.5.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* Configure API clients to explicitly accept JSON ([08917c0](https://github.com/Billos/Sparkleft/commit/08917c07b015c3a7237b19f38d1b977a0c3c1edc))
+
+
+### Features
+
+* add interactive action buttons to notifications ([a069880](https://github.com/Billos/Sparkleft/commit/a069880b196fc2f740e1981958e549d8abfe2df3))
+* add POST endpoints for setting transaction budget and category ([6b4ab57](https://github.com/Billos/Sparkleft/commit/6b4ab572284bdae56ec6fe64eac745114a3b5460))
+* add refresh sum up action to notification templates ([7bc9104](https://github.com/Billos/Sparkleft/commit/7bc91040e7a7c94b2f6232cfdcf54f063ffec7bf))
+* new CORS env var ([9348c9a](https://github.com/Billos/Sparkleft/commit/9348c9a628397da67a1dab569edde8d64eff0531))
+
 # [3.4.0](https://github.com/Billos/Sparkleft/compare/3.3.0...3.4.0) (2026-08-28)
 
 
