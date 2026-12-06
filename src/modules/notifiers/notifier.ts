@@ -1,6 +1,7 @@
 import { TransactionSplit, TransactionsService } from "@billos/firefly-iii-sdk"
 
 import { client } from "../../client"
+import { NotificationAction } from "./action"
 
 export type MessageType = "BudgetMessageId" | "CategoryMessageId" | "AutoImportMessage"
 
@@ -8,7 +9,7 @@ export interface Notifier {
   // Function about transactions
   getMessageId: (type: MessageType, transactionId: string) => Promise<string>
   // Generic function about messages
-  sendMessage: (title: string, content: string) => Promise<string>
+  sendMessage: (title: string, content: string, actions?: NotificationAction[]) => Promise<string>
   deleteMessage: (id: string) => Promise<void>
   deleteAllMessages: () => Promise<void>
   hasMessageId: (messageId: string) => Promise<boolean>
@@ -36,7 +37,7 @@ export abstract class AbstractNotifier implements Notifier {
     return ""
   }
 
-  abstract sendMessage(title: string, content: string): Promise<string>
+  abstract sendMessage(title: string, content: string, actions?: NotificationAction[]): Promise<string>
 
   abstract deleteMessage(id: string): Promise<void>
 

@@ -108,8 +108,8 @@ export abstract class BaseJob {
       }
     }
 
-    const { title, content } = await renderTemplate(template, data)
-    const notificationId = await notifier.sendMessage(title, content)
+    const { title, content, actions } = await renderTemplate(template, data)
+    const notificationId = await notifier.sendMessage(title, content, actions)
     await redis.set(this.uniqueNotificationKey, notificationId)
   }
 }

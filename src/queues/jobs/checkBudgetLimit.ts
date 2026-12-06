@@ -81,7 +81,7 @@ export class CheckBudgetLimitJob extends BudgetJob {
       await BudgetsService.updateBudgetLimit({ client, path: { id: budget.id, limitId: existingLimits.id }, body })
     }
 
-    const { title, content } = await renderTemplate(TemplateName.BudgetOverspent, {
+    const { title, content, actions } = await renderTemplate(TemplateName.BudgetOverspent, {
       budgetName: budget.attributes.name,
       spent,
       limit,
@@ -89,7 +89,7 @@ export class CheckBudgetLimitJob extends BudgetJob {
     })
     const notifier = await getNotifier()
     if (notifier) {
-      await notifier.sendMessage(title, content)
+      await notifier.sendMessage(title, content, actions)
     }
   }
 

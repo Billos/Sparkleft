@@ -7,5 +7,5 @@
 [{{ "notif_rules" | i18n }}](<{{ "" | UrlFireflyRules }}>)
 
 {% for budget in budgets %}
-- [`{{ budget.attributes.name }}`](<{{ transactionId | UrlSparkleftBudgetSet(budget.id) }}>)
+- {{ action(budget.attributes.name, transactionId | UrlSparkleftBudgetSet(budget.id)) }}
 {% endfor %}

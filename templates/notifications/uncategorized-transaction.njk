@@ -15,6 +15,6 @@
 |  |  |  |
 |--|--|--|
 {% for group in categoriesGroups %}
-|{% for category in group %} [{{ category.attributes.name }}](<{{ transactionId | UrlSparkleftCategorySet(category.id) }}>) | {% endfor %}{% for _ in range(3 - group.length) %} |{% endfor %}
+|{% for category in group %} {{ action(category.attributes.name, transactionId | UrlSparkleftCategorySet(category.id)) }} | {% endfor %}{% for _ in range(3 - group.length) %} |{% endfor %}
 
 {% endfor %}
