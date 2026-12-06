@@ -6,6 +6,7 @@ import nunjucks from "nunjucks"
 
 import { env } from "../config"
 import DynamicConfig, { VConfig } from "../modules/config/dynamic"
+import { NotificationAction, NotificationActionMethod } from "../modules/notifiers/action"
 import { BudgetSumUpData } from "./types/budgetSumUp"
 
 // Available notification templates. Each value matches a file in
@@ -136,6 +137,23 @@ njkEnv.addFilter("UrlSparkleftBudgetSumUp", () => `${env.serviceUrl}/budget-sumu
 
 njkEnv.addFilter("UrlSparkleftControlPage", () => `${env.serviceUrl}/control?api_token=${env.apiToken}`)
 
+// Actions declared by the template currently being rendered. njkEnv.render is
+// synchronous, so a single module-level collector cannot interleave between two
+// renderTemplate calls.
+let collectedActions: NotificationAction[] = []
+
+// Renders a call as BOTH a Markdown link and a notification action button.
+// The link keeps working everywhere Markdown is rendered (Gotify mobile,
+// Discord, any browser), while Gotify >= 3.2.0 turns the collected actions into
+// real buttons through the client::action extra. Buttons default to POST
+// because Gotify triggers them with fetch(), which cannot follow the
+// cross-origin redirect a GET on these endpoints answers with; the endpoints
+// accept both verbs so the link and the button hit the same URL.
+njkEnv.addGlobal("action", (label: string, url: string, method: NotificationActionMethod = "POST") => {
+  collectedActions.push({ label, url, method })
+  return new nunjucks.runtime.SafeString(`[${label}](<${url}>)`)
+})
+
 njkEnv.addFilter("TransactionSummary", ({ attributes }: TransactionRead) => {
   try {
     const [{ amount, description, currency_symbol, currency_decimal_places }] = attributes.transactions
@@ -164,6 +182,7 @@ const templateTitleKeys: Record<TemplateName, string> = {
 export type RenderedTemplate = {
   title: string
   content: string
+  actions: NotificationAction[]
 }
 
 export async function renderTemplate<T extends TemplateName>(templateName: T, context: TemplateContextMap[T]): Promise<RenderedTemplate> {
@@ -171,6 +190,11 @@ export async function renderTemplate<T extends TemplateName>(templateName: T, co
 
   i18next.changeLanguage(locale || "en")
   const title = i18next.t(templateTitleKeys[templateName])
+
+  collectedActions = []
   const content = njkEnv.render(templateName, context).trim()
-  return { title, content }
+  const actions = collectedActions
+  collectedActions = []
+
+  return { title, content, actions }
 }

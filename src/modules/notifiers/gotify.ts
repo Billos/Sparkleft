@@ -1,8 +1,17 @@
 import pino from "pino"
 
+import { NotificationAction } from "./action"
 import { AbstractNotifier } from "./notifier"
 
 const logger = pino()
+
+interface GotifyActionButton {
+  label: string
+  http: {
+    method: string
+    url: string
+  }
+}
 
 interface GetMessage {
   messages: {
@@ -20,11 +29,17 @@ export class GotifyNotifier extends AbstractNotifier {
     super()
   }
 
-  override async sendMessage(title: string, message: string): Promise<string> {
+  override async sendMessage(title: string, message: string, actions: NotificationAction[] = []): Promise<string> {
+    const extras: Record<string, unknown> = { "client::display": { contentType: "text/markdown" } }
+    if (actions.length > 0) {
+      const buttons: GotifyActionButton[] = actions.map(({ label, url, method }) => ({ label, http: { method, url } }))
+      extras["client::action"] = { buttons }
+    }
+
     const result = await fetch(`${this.gotifyUrl}/message`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Gotify-Key": this.gotifyToken },
-      body: JSON.stringify({ title, message, extras: { "client::display": { contentType: "text/markdown" } } }),
+      body: JSON.stringify({ title, message, extras }),
     })
     if (!result.ok) {
       throw new Error(`Failed to send message to Gotify: ${result.status} ${result.statusText}`)
