@@ -1,3 +1,4 @@
+import cors from "cors"
 import express from "express"
 import pino from "pino"
 
@@ -20,7 +21,6 @@ import { triggerAutoImport } from "./endpoints/triggerAutoImport"
 import { triggerBudgetSumUp } from "./endpoints/triggerBudgetSumUp"
 import { webhook } from "./endpoints/webhook"
 import { AssertTransactionExistsMiddleware } from "./middleware/assertTransactionExistsMiddleware"
-import { CorsMiddleware } from "./middleware/corsMiddleware"
 import { ParseBodyMiddleware } from "./middleware/parseBodyMiddleware"
 import { TokenMiddleware } from "./middleware/tokenMiddleware"
 import { TransactionResultMiddleware } from "./middleware/transactionResultMiddleware"
@@ -35,7 +35,7 @@ app.use("/public", express.static("public"))
 app.set("views", "templates")
 
 app.use(ParseBodyMiddleware)
-app.use(CorsMiddleware)
+app.use(cors({ origin: env.corsOrigin === "*" ? "*" : env.corsOrigin.split(",").map((origin) => origin.trim()) }))
 
 app.get(
   "/transaction/:transactionId/budget/:budget_id",
