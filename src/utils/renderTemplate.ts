@@ -133,7 +133,7 @@ njkEnv.addFilter(
 
 njkEnv.addFilter("UrlSparkleftAutoImport", () => `${env.serviceUrl}/autoimport?api_token=${env.apiToken}`)
 
-njkEnv.addFilter("UrlSparkleftBudgetSumUp", () => `${env.serviceUrl}/budget-sumup?api_token=${env.apiToken}`)
+njkEnv.addFilter("UrlSparkleftBudgetSumUp", () => `${env.serviceUrl}/api/budget-sumup?api_token=${env.apiToken}`)
 
 njkEnv.addFilter("UrlSparkleftControlPage", () => `${env.serviceUrl}/control?api_token=${env.apiToken}`)
 

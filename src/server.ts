@@ -74,6 +74,9 @@ app.post("/api/budget-role/:role/:budgetId", TokenMiddleware, setBudgetRole)
 app.post("/api/current-account/:accountId", TokenMiddleware, setCurrentAccount)
 app.post("/api/hide-toggle/category/:categoryName", TokenMiddleware, hideCategory)
 app.post("/api/hide-toggle/budget/:budgetName", TokenMiddleware, hideBudget)
+// Also reachable with GET: the "Refresh Sum Up" action renders as a Markdown
+// link next to its button, and a link is opened with GET.
+app.get("/api/budget-sumup", TokenMiddleware, triggerBudgetSumUp)
 app.post("/api/budget-sumup", TokenMiddleware, triggerBudgetSumUp)
 app.post("/api/auto-import", TokenMiddleware, triggerAutoImport)
 app.post("/api/cron/:type", TokenMiddleware, setCronConfig)

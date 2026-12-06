@@ -34,6 +34,7 @@
   "label_locale_en": "English",
   "notif_view_budgets": "View Budgets",
   "notif_view_transactions": "View transactions",
+  "notif_refresh_sumup": "Refresh Sum Up",
   "notif_webui": "WebUI",
   "notif_spent": "Spent",
   "notif_limit": "Limit",
