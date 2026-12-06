@@ -25,7 +25,7 @@ vi.mock("../modules/notifiers", () => ({
   getNotifier: vi.fn().mockResolvedValue(mockNotifier),
 }))
 vi.mock("../utils/renderTemplate", () => ({
-  renderTemplate: vi.fn().mockReturnValue({ title: "Auto Import", content: "mock message" }),
+  renderTemplate: vi.fn().mockReturnValue({ title: "Auto Import", content: "mock message", actions: [] }),
   TemplateName: { AutoImport: "auto-import.njk" },
 }))
 vi.mock("../queues/queue", () => ({
@@ -123,7 +123,7 @@ describe("AutoImportJob", () => {
     const job = new AutoImportJob()
     await job.run()
 
-    expect(mockNotifier.sendMessage).toHaveBeenCalledWith("Auto Import", "mock message")
+    expect(mockNotifier.sendMessage).toHaveBeenCalledWith("Auto Import", "mock message", [])
     expect(redis.set).toHaveBeenCalledWith("sparkleft:notification:autoimport:id", "notification-id-123")
   })
 
@@ -154,7 +154,7 @@ describe("AutoImportJob", () => {
     const job = new AutoImportJob()
     await job.run()
 
-    expect(mockNotifier.sendMessage).toHaveBeenCalledWith("Auto Import", "mock message")
+    expect(mockNotifier.sendMessage).toHaveBeenCalledWith("Auto Import", "mock message", [])
     expect(redis.set).toHaveBeenCalledWith("sparkleft:notification:autoimport:id", "notification-id-123")
   })
 })
