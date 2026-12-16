@@ -4,6 +4,14 @@ import DynamicConfig, { VConfig } from "../modules/config/dynamic"
 import { initializeI18N } from "../utils/i18n.js"
 import { renderTemplate, TemplateName } from "../utils/renderTemplate.js"
 
+vi.mock("../modules/config/dynamic", async () => {
+  const actual = await vi.importActual<typeof import("../modules/config/dynamic")>("../modules/config/dynamic")
+  return {
+    ...actual,
+    default: { get: vi.fn() },
+  }
+})
+
 describe("renderTemplate auto-import.njk", () => {
   beforeAll(async () => {
     await initializeI18N()
@@ -18,14 +26,6 @@ describe("renderTemplate auto-import.njk", () => {
   afterEach(() => {
     vi.resetModules()
     vi.unstubAllEnvs()
-  })
-
-  vi.mock("../modules/config/dynamic", async () => {
-    const actual = await vi.importActual<typeof import("../modules/config/dynamic")>("../modules/config/dynamic")
-    return {
-      ...actual,
-      default: { get: vi.fn() },
-    }
   })
 
   it("includes a link to the control page URL", async () => {

@@ -6,6 +6,7 @@ export default defineConfig({
       REDIS_URL: "redis://localhost:6379",
     },
     environment: "node",
+    setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.ts"],
     typecheck: {
       tsconfig: "./tsconfig.test.json",
