@@ -159,6 +159,8 @@ A Redis instance must be reachable at the URL specified in `REDIS_URL`.
 ## API endpoints
 
 All endpoints are protected by the `API_TOKEN` when `USE_API_TOKEN` is enabled (default).
+The token is passed as an `api_token` query parameter, so the dashboard must be opened as
+`/control?api_token=...` — it reuses that token for every call it makes.
 
 | Method | Endpoint                                  | Description                                                               |
 | ------ | ----------------------------------------- | ------------------------------------------------------------------------- |

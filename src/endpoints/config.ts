@@ -36,6 +36,8 @@ export interface NotifierConfig {
 
 export interface Config {
   about: About
+  // Filled in by the frontend from its own URL, not by the server: a caller
+  // that reaches this endpoint already holds the token.
   token?: string
   assetAccounts: AccountRead[]
   currentAccountId: string | null
@@ -121,7 +123,6 @@ export async function configEndpoint(_req: Request, res: Response) {
     },
     assetAccounts,
     currentAccountId,
-    token: process.env.TOKEN,
     budgets,
     categories,
     hiddenBudgets,

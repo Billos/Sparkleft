@@ -12,10 +12,19 @@ import UserLocaleBlock from "./organisms/UserLocaleBlock.vue"
 
 const config = ref<Config | undefined>()
 
+// The UI is served as static files under /control, so the only token it can
+// know is the one in its own URL: /control?api_token=...TOKEN. It is used for
+// /api/config below and handed to every ActionButton through config.token.
+const apiToken = new URLSearchParams(window.location.search).get("api_token") ?? undefined
+
 async function updateConfig() {
-  const res = await fetch("/api/config")
+  const params = new URLSearchParams({})
+  if (apiToken) {
+    params.append("api_token", apiToken)
+  }
+  const res = await fetch(`/api/config?${params.toString()}`)
   const data = (await res.json()) as Config
-  config.value = data
+  config.value = { ...data, token: apiToken }
 }
 
 updateConfig()
