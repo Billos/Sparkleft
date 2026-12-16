@@ -114,28 +114,30 @@ njkEnv.addFilter(
   (transaction: TransactionSplit) => `${env.fireflyUrl}/rules/create-from-journal/${transaction.transaction_journal_id}`,
 )
 
-njkEnv.addFilter(
-  "UrlSparkleftCategorySet",
-  (transactionId: string, categoryId: string) =>
-    `${env.serviceUrl}/transaction/${transactionId}/category/${categoryId}?api_token=${env.apiToken}`,
+// Builds a URL back to this service. The api_token query parameter is what
+// authenticates notification links and action buttons; when no token is
+// configured it is left out entirely rather than rendered as
+// "api_token=undefined".
+function sparkleftUrl(path: string): string {
+  const url = `${env.serviceUrl}${path}`
+  return env.apiToken ? `${url}?api_token=${env.apiToken}` : url
+}
+
+njkEnv.addFilter("UrlSparkleftCategorySet", (transactionId: string, categoryId: string) =>
+  sparkleftUrl(`/transaction/${transactionId}/category/${categoryId}`),
 )
 
-njkEnv.addFilter(
-  "UrlSparkleftBudgetSet",
-  (transactionId: string, budgetId: string) =>
-    `${env.serviceUrl}/transaction/${transactionId}/budget/${budgetId}?api_token=${env.apiToken}`,
+njkEnv.addFilter("UrlSparkleftBudgetSet", (transactionId: string, budgetId: string) =>
+  sparkleftUrl(`/transaction/${transactionId}/budget/${budgetId}`),
 )
 
-njkEnv.addFilter(
-  "UrlSparkleftCategorySetUI",
-  (transactionId: string) => `${env.serviceUrl}/transaction/${transactionId}/categories?api_token=${env.apiToken}`,
-)
+njkEnv.addFilter("UrlSparkleftCategorySetUI", (transactionId: string) => sparkleftUrl(`/transaction/${transactionId}/categories`))
 
-njkEnv.addFilter("UrlSparkleftAutoImport", () => `${env.serviceUrl}/autoimport?api_token=${env.apiToken}`)
+njkEnv.addFilter("UrlSparkleftAutoImport", () => sparkleftUrl("/autoimport"))
 
-njkEnv.addFilter("UrlSparkleftBudgetSumUp", () => `${env.serviceUrl}/api/budget-sumup?api_token=${env.apiToken}`)
+njkEnv.addFilter("UrlSparkleftBudgetSumUp", () => sparkleftUrl("/api/budget-sumup"))
 
-njkEnv.addFilter("UrlSparkleftControlPage", () => `${env.serviceUrl}/control?api_token=${env.apiToken}`)
+njkEnv.addFilter("UrlSparkleftControlPage", () => sparkleftUrl("/control"))
 
 // Actions declared by the template currently being rendered. njkEnv.render is
 // synchronous, so a single module-level collector cannot interleave between two
