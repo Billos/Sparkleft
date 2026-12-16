@@ -1,3 +1,10 @@
+## [3.5.1](https://github.com/Billos/Sparkleft/compare/3.5.0...3.5.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* Config retrievment uses the api_token given by the url ([8525e64](https://github.com/Billos/Sparkleft/commit/8525e647f306290aff222caf51f2e23decfc0914))
+
 # [3.5.0](https://github.com/Billos/Sparkleft/compare/3.4.0...3.5.0) (2026-12-06)
 
 
