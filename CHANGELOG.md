@@ -1,3 +1,10 @@
+## [3.5.2](https://github.com/Billos/Sparkleft/compare/3.5.1...3.5.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* Update node version ([01d6fa9](https://github.com/Billos/Sparkleft/commit/01d6fa9602665e109b8ac405b1116f168942a37a))
+
 ## [3.5.1](https://github.com/Billos/Sparkleft/compare/3.5.0...3.5.1) (2026-12-16)
 
 
